@@ -160,7 +160,10 @@
       "title": "Kaizen Project — Subassembly Relocation",
       "description": "The objective of this Kaizen project was to identify and relocate moveable subassemblies off the main production line to improve operator efficiency and reinforce a lean manufacturing culture. The team measured the current footprint of existing subassembly stations and identified optimal future locations within the plant, reducing line congestion and supporting continuous flow.",
       "meta": "Line C · Roseau, MN · March 2024 · A3 Sub Assembly Review",
-      "images": []
+      "images": [
+        "/projects/kaizen/kaizen-01-team.jpg",
+        "/projects/kaizen/kaizen-02-a3-sheet.jpg"
+      ]
     },
     {
       "id": "p2",
@@ -168,7 +171,54 @@
       "title": "The Time Machine — Automated Wake-Up System",
       "description": "A self-designed embedded system built to solve a real personal problem: waking up to sound alone was never enough — light was always needed. The device mounts near a standard light switch and features a 4×4 keypad for setting a wake-up timer, a buzzer alarm, and a servo-actuated arm that physically flips the switch when the timer expires. A PIR motion sensor detects movement once the user is up and automatically resets the entire system.",
       "meta": "C / C++ · Microcontroller · Laser-Cut Enclosure · PIR Sensor · Servo Actuator",
-      "images": []
+      "images": [
+        "/projects/time-machine/time-machine-01-keypad.jpg",
+        "/projects/time-machine/time-machine-02-switch-arm.jpg",
+        "/projects/time-machine/time-machine-03-motion-sensor.jpg"
+      ]
+    },
+    {
+      "id": "p4",
+      "tag": "Materials Engineering · Failure Analysis",
+      "title": "Tiller Belt Failure Analysis",
+      "description": "A forensic engineering investigation into why a cogged V-belt failed on an agricultural tiller. Using Fourier-transform infrared spectroscopy (FTIR), we identified the belt's polymer composition by comparing it against reference spectra for neoprene, aramid, polyester and SBR, then inspected wear patterns, tensile-cord integrity and thermal fatigue. The belt turned out to be an SBR composite with aramid reinforcement cords and PET fabric layers. It failed through internal fraying and outer delamination, caused by debris entering the open pulley housing and creating high-friction contact. We recommended a sealed thermoset guard or mesh screen to keep rocks out while still letting air and dirt pass, plus more heat- and abrasion-resistant elastomers for future designs.",
+      "meta": "FTIR Spectroscopy · Polymer Identification · Root-Cause Analysis · Team project with Brigham Webb",
+      "images": [
+        "/projects/tiller-belt/tiller-belt-01-failed-belt.jpg",
+        "/projects/tiller-belt/tiller-belt-02-belt-section.jpg",
+        "/projects/tiller-belt/tiller-belt-03-report.jpg"
+      ]
+    },
+    {
+      "id": "p5",
+      "tag": "Dynamic Systems · Simulation",
+      "title": "Airplane Simulator — F-22 Flight Model",
+      "description": "Final project for Dynamic Systems and Autonomous Control: a flight simulator built in MATLAB that models an F-22 fighter jet, including propeller thrust and torque, aerodynamic forces and moments, and gravity. An Arduino with a joystick works as a remote controller, so the jet can be flown live in MATLAB, with the joystick axes mapped to the aileron and elevator commands.",
+      "meta": "MATLAB · Flight Dynamics · Arduino Joystick Control · Blender",
+      "images": [
+        "/projects/airplane-simulator/airplane-simulator-01-overview.jpg"
+      ]
+    },
+    {
+      "id": "p6",
+      "tag": "Numerical Methods · Heat Transfer",
+      "title": "Heat Transfer and Temperature Distribution in a Fin",
+      "description": "Cooling fins move heat away from engines, electronics and other equipment. This project analyzed steady-state heat transfer and temperature distribution in a simplified fin, writing a Python (NumPy) finite-difference solver and comparing it against the analytical solution for two boundary conditions: a fixed tip temperature and an adiabatic tip.",
+      "meta": "Python · NumPy · Finite Differences · Differential Equations · Heat Transfer",
+      "images": [
+        "/projects/fin-heat-transfer/fin-heat-transfer-01-fins.jpg",
+        "/projects/fin-heat-transfer/fin-heat-transfer-02-results.jpg"
+      ]
+    },
+    {
+      "id": "p7",
+      "tag": "Design & Manufacturing",
+      "title": "Planetary Gear — Toyota Prius Power-Split Device",
+      "description": "A model of the planetary gear set at the heart of Toyota and Ford hybrid drivetrains, which couples a small gas engine with two electric motor/generators. The planet carrier connects to the internal combustion engine, the sun gear to Motor/Generator 1, and the ring gear to Motor/Generator 2 and the wheels. Designed in SolidWorks and built with CNC milling and laser cutting.",
+      "meta": "SolidWorks · CNC Mill · G-code · Laser Cutting",
+      "images": [
+        "/projects/planetary-gear/planetary-gear-01-overview.jpg"
+      ]
     }
   ],
   "credentials": [
