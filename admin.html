@@ -168,7 +168,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
       <div class="card">
         <div class="card-title" style="margin-bottom:.875rem">Upload Images</div>
         <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-          <input type="file" id="fileInput" multiple accept="image/*" onchange="handleFiles(event.target.files)">
+          <input type="file" id="fileInput" multiple accept="image/*,video/mp4,video/webm" onchange="handleFiles(event.target.files)">
           <div style="font-size:1.75rem;margin-bottom:.4rem">📸</div>
           <div style="font-size:.9rem;color:var(--muted)">Click or drag images here</div>
           <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">JPG · PNG · WEBP · up to 20MB each</div>
@@ -346,7 +346,7 @@ async function handleFiles(files){
 const dz=document.getElementById('dropZone');
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over');});
 dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
-dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const files=Array.from(e.dataTransfer.files).filter(f=>f.type.startsWith('image/'));if(files.length)handleFiles(files);});
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const files=Array.from(e.dataTransfer.files).filter(f=>f.type.startsWith('image/')||f.type.startsWith('video/'));if(files.length)handleFiles(files);});
 
 function showToast(msg,type='info'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.className='toast',3500);}
 document.addEventListener('input',()=>{if(!dirty){dirty=true;setStatus('saving','Unsaved changes');}});

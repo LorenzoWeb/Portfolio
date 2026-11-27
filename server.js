@@ -8,6 +8,17 @@ const app  = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
+
+// Optional admin password: set ADMIN_PASSWORD in Railway variables to lock the admin panel
+// and every endpoint that changes content. If it's not set, nothing changes.
+function requireAdmin(req, res, next) {
+  const pw = process.env.ADMIN_PASSWORD;
+  if (!pw) return next();
+  const hdr = req.headers.authorization || '';
+  const given = Buffer.from(hdr.replace(/^Basic /, ''), 'base64').toString().split(':').slice(1).join(':');
+  if (hdr.startsWith('Basic ') && given === pw) return next();
+  res.set('WWW-Authenticate', 'Basic realm="Portfolio admin"').status(401).send('Login required');
+}
 app.use(express.json({ limit: '50mb' }));
 app.use('/images', express.static(path.join(__dirname, 'uploads')));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -33,9 +44,9 @@ function writeData(d)  { fs.writeFileSync(DATA_FILE, JSON.stringify(d, null, 2))
 
 // API
 app.get('/api/data',    (req, res) => res.json(readData()));
-app.put('/api/data',    (req, res) => { try { writeData(req.body); res.json({ success: true }); } catch(e) { res.status(500).json({ error: e.message }); } });
+app.put('/api/data',    requireAdmin, (req, res) => { try { writeData(req.body); res.json({ success: true }); } catch(e) { res.status(500).json({ error: e.message }); } });
 
-app.post('/api/upload', upload.single('image'), (req, res) => {
+app.post('/api/upload', requireAdmin, upload.single('image'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No file received' });
   res.json({ url: `/images/${req.file.filename}`, filename: req.file.filename });
 });
@@ -44,19 +55,19 @@ app.get('/api/images', (req, res) => {
   const dir = path.join(__dirname, 'uploads');
   if (!fs.existsSync(dir)) return res.json([]);
   const files = fs.readdirSync(dir)
-    .filter(f => /\.(jpe?g|png|gif|webp)$/i.test(f))
+    .filter(f => /\.(jpe?g|png|gif|webp|mp4|webm)$/i.test(f))
     .map(f => { const s = fs.statSync(path.join(dir, f)); return { filename: f, url: `/images/${f}`, mtime: s.mtime }; })
     .sort((a, b) => new Date(b.mtime) - new Date(a.mtime));
   res.json(files);
 });
 
-app.delete('/api/images/:filename', (req, res) => {
+app.delete('/api/images/:filename', requireAdmin, (req, res) => {
   const fp = path.join(__dirname, 'uploads', path.basename(req.params.filename));
   if (fs.existsSync(fp)) fs.unlinkSync(fp);
   res.json({ success: true });
 });
 
-app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
+app.get('/admin', requireAdmin, (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 app.get('/',      (req, res) => { try { res.send(generatePortfolioHTML(readData())); } catch(e) { res.status(500).send('<h1>Error: '+e.message+'</h1>'); } });
 
 function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -80,11 +91,15 @@ function generatePortfolioHTML(d) {
 
   const projHTML = (d.projects||[]).map(p=>{
     const imgs=p.images||[];
+    const isVid=src=>/\.(mp4|webm|mov)(\?|$)/i.test(src);
+    const one=(src,cls)=>isVid(src)
+      ? `<video${cls?` class="${cls}"`:''} src="${esc(src)}" controls muted playsinline preload="metadata"></video>`
+      : `<img${cls?` class="${cls}"`:''} src="${esc(src)}" alt="${esc(p.title)}">`;
     let media = imgs.length===0
       ? `<div style="height:220px;background:linear-gradient(135deg,#1B4F8A,#0d3060);display:flex;align-items:center;justify-content:center;font-size:2.5rem">🔧</div>`
       : imgs.length===1
-        ? `<img class="project-img" src="${esc(imgs[0])}" alt="${esc(p.title)}">`
-        : `<div class="carousel" data-carousel><div class="carousel-track">${imgs.map(src=>`<img src="${esc(src)}" alt="${esc(p.title)}">`).join('')}</div><button class="carousel-btn prev">&#8592;</button><button class="carousel-btn next">&#8594;</button><div class="carousel-dots">${imgs.map((_,i)=>`<button class="carousel-dot${i===0?' active':''}" aria-label="Slide ${i+1}"></button>`).join('')}</div></div>`;
+        ? one(imgs[0],'project-img')
+        : `<div class="carousel" data-carousel><div class="carousel-track">${imgs.map(src=>one(src,'')).join('')}</div><button class="carousel-btn prev">&#8592;</button><button class="carousel-btn next">&#8594;</button><div class="carousel-dots">${imgs.map((_,i)=>`<button class="carousel-dot${i===0?' active':''}" aria-label="Slide ${i+1}"></button>`).join('')}</div></div>`;
     return `<div class="project-card">${media}<div class="project-body"><div class="project-tag">${esc(p.tag)}</div><div class="project-title">${esc(p.title)}</div><p class="project-desc">${esc(p.description)}</p><div class="project-meta">${esc(p.meta)}</div></div></div>`;
   }).join('');
 
@@ -151,6 +166,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .carousel{position:relative;overflow:hidden;background:#000;height:240px}
 .carousel-track{display:flex;height:100%;transition:transform .4s cubic-bezier(.4,0,.2,1)}
 .carousel-track img{flex:0 0 100%;width:100%;height:240px;object-fit:cover}
+.carousel-track video{flex:0 0 100%;width:100%;height:240px;object-fit:contain;background:#000}
+video.project-img{object-fit:contain;background:#000}
 .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,25,35,.65);border:1px solid rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;padding:0;font-size:.85rem}
 .carousel-btn:hover{background:rgba(232,160,32,.8)}.carousel-btn.prev{left:10px}.carousel-btn.next{right:10px}
 .carousel-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
@@ -186,7 +203,7 @@ footer{background:#080E15;padding:1.5rem 3rem;text-align:center;font-family:'Jet
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.querySelectorAll('[data-carousel]').forEach(c=>{
-  const track=c.querySelector('.carousel-track'),imgs=track.querySelectorAll('img'),dots=c.querySelectorAll('.carousel-dot');let idx=0;
+  const track=c.querySelector('.carousel-track'),imgs=track.querySelectorAll('img,video'),dots=c.querySelectorAll('.carousel-dot');let idx=0;
   function go(n){idx=(n+imgs.length)%imgs.length;track.style.transform='translateX(-'+(idx*100)+'%)';dots.forEach((d,i)=>d.classList.toggle('active',i===idx));}
   c.querySelector('.prev').addEventListener('click',()=>go(idx-1));c.querySelector('.next').addEventListener('click',()=>go(idx+1));
   dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
