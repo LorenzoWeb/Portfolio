@@ -170,8 +170,8 @@
       "id": "p9",
       "tag": "Engineering Internship · Design Imaging",
       "title": "Lean Workplace Improvements — Design Imaging",
-      "description": "During my engineering internship at Design Imaging (Orem, Utah) I designed and built three improvements on the production floor. A kanban panel shelf: loose panels had been leaning in a pile under the corner-shelf workstation, so I designed a slotted storage rack, cut its dividers on the shop's MultiCam CNC router, and gave every panel type its own labeled slot. Operators can now grab the right panel at a glance and see when stock runs low. Sound-reducing curtains: I designed and hung an acoustic enclosure of foam panels and heavy moving-blanket curtains around the trimmer to cut noise for nearby workstations. A new-operator-friendly workstation: I built a table with an aluminum-extrusion frame that holds the step-by-step visual work instructions at eye level, so new operators can follow each assembly and packaging procedure without stopping to ask.",
-      "meta": "Lean / 5S · Kanban · Workstation Design · CNC Router · Aluminum Extrusion · Aug–Dec 2025",
+      "description": "During my engineering internship at Design Imaging (Orem, Utah) I designed and built three improvements, and repaired a key machine, on the production floor. A kanban panel shelf: loose panels had been leaning in a pile under the corner-shelf workstation, so I designed a slotted storage rack, cut its dividers on the shop's MultiCam CNC router, and gave every panel type its own labeled slot. Operators can now grab the right panel at a glance and see when stock runs low. Sound-reducing curtains: I designed and hung an acoustic enclosure of foam panels and heavy moving-blanket curtains around the trimmer to cut noise for nearby workstations. A new-operator-friendly workstation: I built a table with an aluminum-extrusion frame that holds the step-by-step visual work instructions at eye level, so new operators can follow each assembly and packaging procedure without stopping to ask. Panel bender repair: when the shop's panel bending machine went down, I diagnosed and repaired it at zero cost, getting it back into production without paying for an outside service call or replacement parts.",
+      "meta": "Lean / 5S · Kanban · Workstation Design · Equipment Repair · CNC Router · Aluminum Extrusion · Aug–Dec 2025",
       "images": [
         "/projects/design-imaging/di-01-kanban-before.jpg",
         "/projects/design-imaging/di-02-kanban-cnc-dividers.jpg",
@@ -179,7 +179,8 @@
         "/projects/design-imaging/di-04-sound-foam-wall.jpg",
         "/projects/design-imaging/di-05-sound-curtains.jpg",
         "/projects/design-imaging/di-06-operator-table-frame.jpg",
-        "/projects/design-imaging/di-07-operator-table-instructions.jpg"
+        "/projects/design-imaging/di-07-operator-table-instructions.jpg",
+        "/projects/design-imaging/di-08-panel-bender.jpg"
       ]
     },
     {
