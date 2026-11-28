@@ -155,6 +155,18 @@
       ]
     },
     {
+      "id": "p8",
+      "tag": "Mechatronics · Embedded Systems",
+      "title": "Autonomous Robot — Line Following & Canyon Navigation",
+      "description": "A team-built autonomous robot that runs a full obstacle course on its own. It follows a taped line, drives through a walled \"canyon,\" retrieves a sample and scans for a ball. I wrote the embedded C firmware for its PIC24F16KA301 microcontroller as a hierarchical state machine, with separate line-following, canyon-navigation, sample-retrieval and ball-scan behaviors. Three QRD1114 reflective sensors track the line, and SHARP proximity sensors detect the canyon walls. Hardware PWM drives the motors, and the robot steers by varying the wheel speeds. To make it reliable I added an exponential moving-average filter with hysteresis on the sensor readings to remove jitter, gave it a memory of its last turn so it can recover the line after a sharp corner, and added settle counters so it can't re-enter a state on an edge case. Built on a 3D-printed chassis with a servo-actuated arm.",
+      "meta": "Embedded C · PIC24 Microcontroller · State Machines · Sensor Filtering · PWM Motor Control · 3D Printing",
+      "images": [
+        "/projects/line-following-robot/robot-01-closeup.jpg",
+        "/projects/line-following-robot/robot-course-run.mp4",
+        "/projects/line-following-robot/robot-02-on-course.jpg"
+      ]
+    },
+    {
       "id": "p1",
       "tag": "Lean Manufacturing · Polaris",
       "title": "Kaizen Project — Subassembly Relocation",
